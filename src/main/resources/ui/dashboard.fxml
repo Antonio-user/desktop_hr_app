@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Node?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" styleClass="dashboard-scroll"
+            xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml"
+            xmlns:fa="http://jfoenix.com/jfoenix"
+            fx:controller="com.miaratech.erp.ui.DashboardController">
+    
+    <VBox spacing="20" styleClass="dashboard-content">
+        <padding>
+            <Insets top="20" right="20" bottom="40" left="20" />
+        </padding>
+        
+        <!-- En-tête -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Tableau de bord" styleClass="dashboard-title h1">
+                <graphic>
+                    <FontIcon iconLiteral="fas-chart-line" iconSize="24" style="-fx-icon-color: #2c3e50;" />
+                </graphic>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Actualiser" onAction="#refreshDashboard" styleClass="refresh-button">
+                <graphic>
+                    <FontIcon iconLiteral="fas-sync-alt" iconSize="16" style="-fx-icon-color: white;" />
+                </graphic>
+            </Button>
+        </HBox>
+        
+        <!-- Cartes de statistiques -->
+        <GridPane styleClass="stats-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
+            </columnConstraints>
+            
+            <!-- Carte 1 -->
+            <VBox styleClass="stat-card">
+                <Label text="Employés" styleClass="title" graphicTextGap="10">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-users" iconSize="20" style="-fx-icon-color: #3498db;" />
+                    </graphic>
+                </Label>
+                <Label text="24" styleClass="value" />
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-arrow-up" iconSize="14" style="-fx-icon-color: #27ae60;" />
+                    <Label text="+2 ce mois" styleClass="change-label" />
+                </HBox>
+            </VBox>
+            
+            <!-- Carte 2 -->
+            <VBox styleClass="stat-card">
+                <Label text="Projets en cours" styleClass="title" graphicTextGap="10">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-clipboard-list" iconSize="20" style="-fx-icon-color: #e74c3c;" />
+                    </graphic>
+                </Label>
+                <Label text="8" styleClass="value" />
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-exclamation-triangle" iconSize="14" style="-fx-icon-color: #e74c3c;" />
+                    <Label text="3 en retard" styleClass="warning-label" />
+                </HBox>
+            </VBox>
+            
+            <!-- Carte 3 -->
+            <VBox styleClass="stat-card">
+                <Label text="Factures ce mois" styleClass="title" graphicTextGap="10">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-euro-sign" iconSize="20" style="-fx-icon-color: #2ecc71;" />
+                    </graphic>
+                </Label>
+                <Label text="12" styleClass="value" />
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-euro-sign" iconSize="14" style="-fx-icon-color: #2ecc71;" />
+                    <Label text="42,500 €" styleClass="success-label" />
+                </HBox>
+            </VBox>
+            
+            <!-- Carte 4 -->
+            <VBox styleClass="stat-card">
+                <Label text="Heures cette semaine" styleClass="title" graphicTextGap="10">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-clock" iconSize="20" style="-fx-icon-color: #9b59b6;" />
+                    </graphic>
+                </Label>
+                <Label text="387" styleClass="value" />
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-chart-line" iconSize="14" style="-fx-icon-color: #9b59b6;" />
+                    <Label text="+12% vs semaine dernière" styleClass="info-label" />
+                </HBox>
+            </VBox>
+        </GridPane>
+        
+        <!-- Première ligne : Graphiques d'activité -->
+        <HBox spacing="20" VBox.vgrow="ALWAYS">
+            <!-- Graphique des tâches -->
+            <VBox styleClass="chart-container" HBox.hgrow="ALWAYS" spacing="10">
+                <Label text="Activité des tâches" styleClass="section-title" />
+                <LineChart fx:id="tasksLineChart" legendVisible="true" animated="false" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Date" />
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Nombre de tâches" />
+                    </yAxis>
+                </LineChart>
+            </VBox>
+            
+            <!-- Graphique des projets -->
+            <VBox styleClass="chart-container" HBox.hgrow="ALWAYS" spacing="10">
+                <Label text="Répartition des projets" styleClass="section-title" />
+                <PieChart fx:id="projectsPieChart" legendVisible="true" animated="false" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" />
+            </VBox>
+        </HBox>
+        
+        <!-- Deuxième ligne : Graphiques de productivité -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="Productivité de l'équipe" styleClass="section-title" />
+            <AreaChart fx:id="productivityAreaChart" legendVisible="true" animated="false" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Date" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Heures travaillées" />
+                </yAxis>
+            </AreaChart>
+        </VBox>
+        
+        <!-- Dernière ligne : Répartition des tâches -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="Répartition des tâches par statut" styleClass="section-title" />
+            <BarChart fx:id="tasksBarChart" legendVisible="false" animated="false" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Statut" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Nombre de tâches" />
+                </yAxis>
+            </BarChart>
+        </VBox>
+        
+        <!-- Pied de page -->
+        <HBox alignment="CENTER_RIGHT" styleClass="footer">
+            <Label text="Dernière mise à jour: " styleClass="footer-text" />
+            <Label fx:id="lastUpdateLabel" text="21/09/2025 12:00" styleClass="footer-update" />
+        </HBox>
+    </VBox>
+</ScrollPane>

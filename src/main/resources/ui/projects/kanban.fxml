@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.miaratech.erp.projects.KanbanController">
+    <top>
+        <ToolBar>
+            <Label text="Projet:" />
+            <ComboBox fx:id="projectCombo" prefWidth="320" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button fx:id="manageProjectsBtn" text="Projets" />
+            <Button fx:id="addTaskBtn" text="Nouvelle tâche" />
+        </ToolBar>
+    </top>
+    <center>
+        <HBox spacing="12">
+            <padding>
+                <Insets topRightBottomLeft="12" />
+            </padding>
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="À faire" styleClass="h1" />
+                <ListView fx:id="todoList" VBox.vgrow="ALWAYS" />
+            </VBox>
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="En cours" styleClass="h1" />
+                <ListView fx:id="inProgressList" VBox.vgrow="ALWAYS" />
+            </VBox>
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="Terminé" styleClass="h1" />
+                <ListView fx:id="doneList" VBox.vgrow="ALWAYS" />
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

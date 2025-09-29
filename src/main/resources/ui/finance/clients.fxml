@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.miaratech.erp.finance.ClientsController">
+    <top>
+        <ToolBar>
+            <Button fx:id="addBtn" text="Ajouter" />
+            <Button fx:id="editBtn" text="Modifier" />
+            <Button fx:id="delBtn" text="Supprimer" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <TextField promptText="Rechercher..." disable="true" />
+        </ToolBar>
+    </top>
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="70" />
+                <TableColumn fx:id="colName" text="Nom" prefWidth="200" />
+                <TableColumn fx:id="colContact" text="Contact" prefWidth="200" />
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="200" />
+                <TableColumn fx:id="colPhone" text="Téléphone" prefWidth="160" />
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

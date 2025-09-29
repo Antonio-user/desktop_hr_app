@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.AreaChart?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.miaratech.erp.ui.MainController">
+    <top>
+        <ToolBar styleClass="app-toolbar">
+            <Label fx:id="titleLabel" text="MiaraTech ERP" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Profil" />
+        </ToolBar>
+    </top>
+    <left>
+        <VBox spacing="8.0" styleClass="sidebar" prefWidth="220">
+            <Button fx:id="dashboardBtn" text="Tableau de bord" />
+            <Separator styleClass="separator" />
+            <Button fx:id="hrBtn" text="RH" />
+            <Button fx:id="leavesBtn" text="Congés" />
+            <Button fx:id="projectsBtn" text="Projets &amp; Tâches" />
+            <Button fx:id="financeBtn" text="Finance" />
+            <Button fx:id="productivityBtn" text="Productivité" />
+        </VBox>
+    </left>
+    <center>
+        <TabPane fx:id="mainTabPane">
+            <!-- Onglet Tableau de bord -->
+            <Tab fx:id="dashboardTab" text="Tableau de bord" closable="false">
+                <content>
+                    <fx:include source="dashboard.fxml" />
+                </content>
+            </Tab>
+            
+            <!-- Onglet Tâches -->
+            <Tab text="Tâches" closable="false">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets topRightBottomLeft="16" />
+                    </padding>
+                    <Label text="Analyse des tâches" styleClass="h2" />
+                    <LineChart fx:id="tasksLineChart" title="Tâches créées par jour" prefHeight="300">
+                        <xAxis>
+                            <CategoryAxis label="Date" />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Nombre de tâches" />
+                        </yAxis>
+                    </LineChart>
+                    <BarChart fx:id="tasksBarChart" title="Répartition par statut" prefHeight="300">
+                        <xAxis>
+                            <CategoryAxis label="Statut" />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Nombre" />
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </Tab>
+            <Tab text="Projets" closable="false">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets topRightBottomLeft="16" />
+                    </padding>
+                    <Label text="Analyse des projets" styleClass="h2" />
+                    <PieChart fx:id="projectsPieChart" title="Projets par statut" prefHeight="300" />
+                </VBox>
+            </Tab>
+            <Tab text="Productivité" closable="false">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets topRightBottomLeft="16" />
+                    </padding>
+                    <Label text="Analyse de la productivité" styleClass="h2" />
+                    <AreaChart fx:id="productivityAreaChart" title="Heures par jour" prefHeight="300">
+                        <xAxis>
+                            <CategoryAxis label="Date" />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Heures" />
+                        </yAxis>
+                    </AreaChart>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT">
+            <padding>
+                <Insets topRightBottomLeft="8" />
+            </padding>
+            <Label text="© MiaraTech" />
+        </HBox>
+    </bottom>
+</BorderPane>
